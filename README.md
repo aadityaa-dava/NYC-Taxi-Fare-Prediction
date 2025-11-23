@@ -2,12 +2,12 @@
 ## Overview  
 This project builds a machine learning model to predict taxi fares in New York City using geospatial and trip-related features. The dataset includes millions of taxi trip records, making it a great real-world example for regression modeling and feature engineering.
 ## 🧰 Tech Stack  
-- Python  
-- Pandas  
-- NumPy  
-- Scikit-learn  
-- Matplotlib  
-- Jupyter Notebook  
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/Numpy-013243?logo=numpy&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?logo=matplotlib&logoColor=white)
+![Jupyter Notebook](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
 ## 📊 Features Used  
 - Trip distance  
 - Pickup & drop-off latitude/longitude  
