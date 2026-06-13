@@ -2,43 +2,34 @@
 
 ## Project Overview
 
-Taxi fare estimation is a critical problem for ride-hailing and transportation services, impacting customer pricing transparency, revenue forecasting, and operational planning.
+Accurate taxi fare prediction is critical for ride-hailing platforms, transportation analytics, and customer pricing transparency. Fare amounts are influenced by multiple factors including trip distance, passenger count, travel duration, pickup and dropoff locations, and time-based travel patterns.
 
-This project develops an end-to-end machine learning solution to predict New York City taxi fares using trip-level transportation data. The project combines data cleaning, exploratory data analysis (EDA), geospatial feature engineering, predictive modeling, and model evaluation to accurately estimate fare amounts based on trip characteristics.
+This project develops an end-to-end machine learning solution to predict New York City taxi fares using trip-level data. The project combines data cleaning, feature engineering, exploratory data analysis (EDA), geospatial analytics, machine learning modeling, and model evaluation to generate accurate fare estimates.
 
-The solution analyzes trip distance, passenger count, pickup and dropoff locations, travel duration, and temporal patterns to build robust fare prediction models.
-
----
-
-## Resume Highlights
-
-* Built an end-to-end taxi fare prediction pipeline using New York City taxi trip data.
-* Performed geospatial feature engineering using pickup and dropoff coordinates.
-* Developed multiple regression models including Linear Regression, Random Forest, and XGBoost.
-* Applied hyperparameter tuning using GridSearchCV to optimize model performance.
-* Evaluated models using RMSE, MAE, and R² metrics.
-* Identified key trip attributes influencing fare estimation accuracy.
-* Developed a complete machine learning workflow from raw data preparation to model evaluation.
+The solution leverages trip metadata, temporal attributes, and geographic coordinates to identify key fare-driving factors and build a predictive pricing model.
 
 ---
 
 ## Business Problem
 
-Accurate fare prediction is essential for transportation platforms to:
+Taxi fare estimation plays an important role in transportation services and customer experience.
 
-* Improve customer pricing transparency
-* Support demand forecasting
-* Optimize operational planning
-* Improve route profitability analysis
-* Enhance customer trust and satisfaction
+Traditional fare calculation methods may not fully capture the influence of:
+
+* Trip distance
+* Traffic-related travel duration
+* Pickup and dropoff locations
+* Time-of-day travel patterns
+* Passenger counts
+* Geographic route characteristics
 
 The objectives of this project are to:
 
-* Predict taxi fares accurately using trip information
-* Analyze factors influencing fare amounts
-* Engineer meaningful geospatial and temporal features
-* Compare multiple machine learning algorithms
-* Develop a reusable fare prediction workflow
+* Predict taxi fares accurately using trip-level features.
+* Identify the key drivers of fare amounts.
+* Engineer geospatial and temporal features for improved predictions.
+* Build and evaluate machine learning regression models.
+* Generate insights into transportation pricing behavior.
 
 ---
 
@@ -53,24 +44,22 @@ The objectives of this project are to:
 ### Data Visualization
 
 * Matplotlib
-* Seaborn
 
 ### Machine Learning
 
 * Scikit-Learn
-* XGBoost
+* Random Forest Regressor
 
-### Model Optimization
+### Model Persistence
 
-* GridSearchCV
-* Cross Validation
+* Joblib
 
 ---
 
 ## Project Architecture
 
 ```text
-Raw Taxi Data
+Raw Taxi Trip Data
         ↓
 Data Cleaning
         ↓
@@ -80,11 +69,9 @@ Exploratory Data Analysis
         ↓
 Model Training
         ↓
-Hyperparameter Tuning
-        ↓
 Model Evaluation
         ↓
-Business Insights
+Fare Prediction Model
 ```
 
 ---
@@ -95,8 +82,10 @@ The project uses New York City taxi trip data containing:
 
 * Pickup Datetime
 * Dropoff Datetime
-* Pickup Coordinates
-* Dropoff Coordinates
+* Pickup Latitude
+* Pickup Longitude
+* Dropoff Latitude
+* Dropoff Longitude
 * Passenger Count
 * Trip Distance
 * Fare Amount
@@ -104,202 +93,196 @@ The project uses New York City taxi trip data containing:
 ### Target Variable
 
 ```text
-Fare Amount
+fare_amount
 ```
 
-The objective is to predict the final fare charged for each taxi trip.
+### Engineered Features
+
+The following features were created to improve predictive performance:
+
+* Trip Duration
+* Pickup Hour
+* Day of Week
+* Manhattan Distance
+* Geospatial Coordinates
+* Passenger Count
+* Trip Distance
 
 ---
 
 ## Project Workflow
 
-### Notebook 01 – Data Cleaning
+### Notebook 01 - Data Cleaning
 
-Performed:
+* Removed missing values
+* Removed invalid passenger counts
+* Removed unrealistic fare values
+* Removed invalid geographic coordinates
+* Prepared clean dataset for analysis
 
-* Missing value handling
-* Invalid passenger count removal
-* Outlier detection
-* Invalid coordinate removal
-* Data validation
+### Notebook 02 - Feature Engineering
 
----
+* Created trip duration feature
+* Extracted pickup hour
+* Extracted day of week
+* Calculated Manhattan distance
+* Generated final modeling dataset
 
-### Notebook 02 – Feature Engineering
+### Notebook 03 - Model Training
 
-Created:
+* Feature selection
+* Train-test split
+* Random Forest Regression
+* Model training and prediction
+* Model persistence using Joblib
 
-* Trip Duration
-* Hour of Day
-* Day of Week
-* Month
-* Manhattan Distance
-* Geospatial Features
+### Notebook 04 - Model Evaluation
 
----
-
-### Notebook 03 – Exploratory Data Analysis
-
-Performed:
-
-* Fare distribution analysis
-* Distance versus fare analysis
-* Temporal trend analysis
-* Passenger count analysis
-* Correlation analysis
-
----
-
-### Notebook 04 – Model Training
-
-Developed:
-
-* Linear Regression
-* Random Forest Regressor
-* XGBoost Regressor
-
-Performed:
-
-* Train-Test Split
-* Feature Scaling
-* Model Evaluation
-
----
-
-### Notebook 05 – Hyperparameter Tuning
-
-Applied:
-
-* GridSearchCV
-* Parameter optimization
-* Model comparison
-
----
-
-### Notebook 06 – Evaluation & Insights
-
-Generated:
-
-* RMSE analysis
-* MAE analysis
-* R² comparison
+* RMSE evaluation
 * Residual analysis
-* Business insights
+* Prediction error assessment
+* Model performance validation
 
 ---
 
-## Feature Engineering
+## Machine Learning Model
 
-### Geospatial Features
+### Selected Model
 
-The project incorporates location-based features including:
+**Random Forest Regressor**
 
-* Pickup Latitude
-* Pickup Longitude
-* Dropoff Latitude
-* Dropoff Longitude
-* Manhattan Distance
+Model Configuration:
 
-### Temporal Features
-
-Generated:
-
-* Hour of Day
-* Day of Week
-* Month
-* Trip Duration
-
-These features significantly improved model performance.
+```python
+RandomForestRegressor(
+    n_estimators=200,
+    max_depth=12,
+    random_state=42
+)
+```
 
 ---
 
-## Machine Learning Models
+## Model Performance
 
-### Linear Regression
+### Evaluation Results
 
-Used as a baseline model for fare prediction.
+| Metric       | Value |
+| ------------ | ----- |
+| Test RMSE    | 1.16  |
+| Overall RMSE | 0.98  |
 
-### Random Forest Regressor
+### Why RMSE?
 
-Captured non-linear relationships between trip attributes and fare amounts.
+Root Mean Squared Error (RMSE) measures the average prediction error magnitude and is commonly used for regression problems.
 
-### XGBoost Regressor
-
-Provided the strongest predictive performance through gradient boosting techniques.
+Lower RMSE indicates better predictive performance.
 
 ---
 
-## Model Evaluation
+## Key Predictive Features
 
-Evaluation metrics included:
+The strongest contributors to fare prediction include:
 
-### Root Mean Squared Error (RMSE)
+1. Trip Distance
+2. Trip Duration
+3. Manhattan Distance
+4. Pickup Hour
+5. Pickup & Dropoff Coordinates
+6. Passenger Count
+7. Day of Week
 
-Measures prediction error magnitude.
+These variables collectively capture travel behavior, route characteristics, and temporal demand patterns.
 
-### Mean Absolute Error (MAE)
+---
 
-Measures average prediction deviation.
+## Business Insights
 
-### R² Score
+### Distance Drives Fare Pricing
 
-Measures variance explained by the model.
+Longer trips consistently generate higher fare amounts, making trip distance the most influential predictor.
+
+### Travel Duration Impacts Cost
+
+Trips with longer durations generally produce higher fares due to increased travel time and potential traffic conditions.
+
+### Geographic Location Matters
+
+Pickup and dropoff coordinates significantly influence fare estimation because different routes and neighborhoods exhibit varying travel characteristics.
+
+### Temporal Features Improve Accuracy
+
+Fare patterns vary across:
+
+* Morning rush hours
+* Evening peak periods
+* Weekdays
+* Weekends
+
+Incorporating time-based features improves model performance.
+
+---
+
+## Residual Analysis
+
+Residual analysis was performed to evaluate prediction quality.
+
+### Findings
+
+* Prediction errors are centered around zero.
+* No major systematic prediction bias was observed.
+* Model demonstrates stable performance across the dataset.
+* Random Forest effectively captures nonlinear fare relationships.
+
+---
+
+## Results
 
 ### Residual Analysis
 
-Evaluates prediction stability and model bias.
+![Residual Plot](results/residual_plot.png)
 
 ---
 
-## Key Insights
+## Saved Model
 
-### Distance Is the Strongest Fare Driver
+The trained model is stored as:
 
-Trip distance exhibited the highest correlation with fare amount.
+```text
+models/best_model.pkl
+```
 
-### Temporal Patterns Affect Pricing
-
-Fare amounts varied based on:
-
-* Time of Day
-* Day of Week
-* Traffic Patterns
-
-### Geospatial Features Improve Accuracy
-
-Location-based features significantly improved fare prediction performance compared to models using only distance and passenger counts.
-
-### XGBoost Delivered the Best Performance
-
-Gradient boosting models outperformed traditional linear approaches and captured complex interactions among trip features.
+The model can be loaded for future predictions and deployment using Joblib.
 
 ---
 
-## Repository Structure
+## Project Structure
 
 ```text
 NYC-Taxi-Fare-Prediction/
 
 ├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── modeling/
+│   ├── sample_data.csv
+│   ├── cleaned_data.csv
+│   └── engineered_data.csv
 │
 ├── notebooks/
 │   ├── 01_data_cleaning.ipynb
 │   ├── 02_feature_engineering.ipynb
-│   ├── 03_exploratory_data_analysis.ipynb
-│   ├── 04_model_training.ipynb
-│   ├── 05_hyperparameter_tuning.ipynb
-│   └── 06_evaluation_and_insights.ipynb
+│   ├── 03_model_training.ipynb
+│   └── 04_evaluation.ipynb
+│
+├── scripts/
+│   ├── prepare_data.py
+│   ├── train_model.py
+│   └── evaluate_model.py
 │
 ├── models/
-│   └── best_taxi_fare_model.pkl
+│   └── best_model.pkl
 │
-├── reports/
-│   ├── residual_analysis.png
-│   ├── model_comparison.png
-│   └── project_report.md
+├── results/
+│   ├── residual_plot.png
+│   └── rmse_scores.txt
 │
 ├── README.md
 ├── requirements.txt
@@ -310,13 +293,13 @@ NYC-Taxi-Fare-Prediction/
 
 ## Business Impact
 
-This project demonstrates how machine learning can be used to:
+This solution demonstrates how machine learning and geospatial analytics can be applied to:
 
-* Improve fare estimation accuracy
-* Support pricing optimization
-* Enhance transportation analytics
-* Improve customer experience
-* Enable data-driven decision making in mobility services
+* Improve fare estimation accuracy.
+* Support transportation pricing strategies.
+* Enhance customer pricing transparency.
+* Analyze fare-driving trip characteristics.
+* Build predictive models for mobility analytics applications.
 
 ---
 
@@ -324,12 +307,13 @@ This project demonstrates how machine learning can be used to:
 
 Potential enhancements include:
 
+* XGBoost implementation
+* Hyperparameter optimization
+* Cross-validation framework
 * Real-time fare prediction API
 * Interactive dashboard development
-* Route optimization integration
-* Traffic and weather data integration
-* Deep learning models
-* Cloud deployment using AWS
+* Model deployment using Flask or FastAPI
+* Advanced geospatial route analysis
 
 ---
 
@@ -337,4 +321,4 @@ Potential enhancements include:
 
 **Aadityaa Dava**
 
-Data Analytics | Business Intelligence | Machine Learning
+Data Analytics | Business Intelligence | Machine Learning | Predictive Analytics
